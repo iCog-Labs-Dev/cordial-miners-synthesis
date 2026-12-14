@@ -1,6 +1,6 @@
 # Reading notes: PoR-weighted Cordial Miners
 
-Source: [LLM + Lean Guided Synthesis and Verification of PoR-Weighted Cordial Miners](https://drive.google.com/file/d/1rgsoccJDTiB6CGezuXqQebaQmcyAn9H7/view), Ben Goertzel and GPT-5.5-Pro, May 7, 2026. Section references below refer to that document.
+Source: LLM + Lean Guided Synthesis and Verification of PoR-Weighted Cordial Miners, Ben Goertzel, May 7, 2026. Section references below refer to that document.
 
 These are working summaries, not a replacement for the source or a human-approved protocol specification. Consult the cited source sections and relevant appendices before implementing a module. The source describes an experimental program; its proposed proofs, tools, and guarantees are not evidence that they already exist in this repository.
 
