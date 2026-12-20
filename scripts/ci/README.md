@@ -1,0 +1,5 @@
+# CI checks
+
+Run `scripts/ci/check-ascii.sh` and `scripts/ci/check-no-forbidden-placeholders.sh` from any directory. The ASCII check covers Lean source and the Lake configuration. The placeholder check scans Lean files, excluding Lake dependencies and Git metadata, and ignores comments and strings. Register any explicitly approved axiom using a `[[trusted_boundary]]` entry in `artifacts/reports/theorem_status.toml` with its repository-relative `path`, exact declared name in `declaration`, and a nonempty `reason`. Reviewers must approve these entries; this scanner cannot establish the validity of that approval or detect axioms in dependencies.
+
+`python3 scripts/ci/check-import-order.py` checks layer imports; Lean itself rejects import cycles. `python3 scripts/ci/check-policy.py` conservatively rejects definitions and code-generating commands in Spec until a human-reviewed policy permits mathematical definitions. `python3 scripts/audit/check-provenance.py` requires five metadata fields within the first 20 lines of every non-README file in targets/ or simulator/. These source checks are guardrails, not a proof of semantic purity or a complete Lean axiom audit.
