@@ -58,6 +58,13 @@ class Guardrails(unittest.TestCase):
             p.write_text(source)
             self.assertNotEqual(self.check('scripts/ci/check_placeholders.py'), 0, source)
 
+    def test_provenance_empty_value_does_not_consume_next_line(self):
+        p = self.root / 'targets/metta-il/generated.metta'
+        keys = ('source-artifact', 'source-digest', 'generator', 'proof-status', 'trusted-boundary')
+        for empty in keys:
+            p.write_text(''.join(f'; {key}: {"" if key == empty else "value"}\n' for key in keys))
+            self.assertNotEqual(self.check('scripts/audit/check-provenance.py'), 0, empty)
+
     def test_spec_policy(self):
         p = self.root / 'CordialMiners/Spec/Contract.lean'
         p.write_text('def run := 1\n')

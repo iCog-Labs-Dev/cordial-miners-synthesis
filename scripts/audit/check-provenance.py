@@ -21,7 +21,7 @@ for directory in ('targets', 'simulator'):
             failed = True
             continue
         for field in fields:
-            if not re.search(r'^\s*(?://|#|--|;|/\*|\*)\s*' + re.escape(field) + r':\s*\S+', header, re.MULTILINE):
+            if not re.search(r'^[ \t]*(?://|#|--|;|/\*|\*)[ \t]*' + re.escape(field) + r':[ \t]*[^\s]+', header, re.MULTILINE):
                 print(f'{path.relative_to(root)}: missing {field} header')
                 failed = True
 sys.exit(failed)
