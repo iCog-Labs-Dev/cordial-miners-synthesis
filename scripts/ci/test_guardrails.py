@@ -40,6 +40,24 @@ class Guardrails(unittest.TestCase):
             p.write_text(source)
             self.assertNotEqual(self.check('scripts/ci/check-import-order.py'), 0)
 
+    def test_literal_boundaries(self):
+        p = self.root / 'CordialMiners/Foundation/Basic.lean'
+        for source in ("def ch := '\"'\ntheorem bad : False := by sorry\n", 'def s := s!"literal {by sorry}"\n', 'def s := s!"literal {let x := { a := 1 }; by sorry}"\n'):
+            p.write_text(source)
+            self.assertNotEqual(self.check('scripts/ci/check_placeholders.py'), 0, source)
+        p.write_text('def s := s!"sorry {42}"\n')
+        self.assertEqual(self.check('scripts/ci/check_placeholders.py'), 0)
+
+    def test_axiom_exception_is_exact_and_root_qualified(self):
+        p = self.root / 'CordialMiners/Foundation/Basic.lean'
+        (self.root / 'artifacts/reports/theorem_status.toml').write_text(
+            '[[trusted_boundary]]\npath = "CordialMiners/Foundation/Basic.lean"\ndeclaration = "Good.allowed"\nreason = "reviewed"\n')
+        p.write_text('axiom _root_.Good.allowed : True\n')
+        self.assertEqual(self.check('scripts/ci/check_placeholders.py'), 0)
+        for source in ('namespace Bad\naxiom allowed : True\nend Bad\n', 'axiom _root_.Bad.allowed : True\n', 'namespace Bad\naxiom Good.allowed : True\nend Bad\n'):
+            p.write_text(source)
+            self.assertNotEqual(self.check('scripts/ci/check_placeholders.py'), 0, source)
+
     def test_spec_policy(self):
         p = self.root / 'CordialMiners/Spec/Contract.lean'
         p.write_text('def run := 1\n')
