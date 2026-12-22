@@ -34,6 +34,12 @@ class Guardrails(unittest.TestCase):
         self.assertNotEqual(self.check('scripts/ci/check-import-order.py'), 0)
         p.write_text('-- import CordialMiners.Spec.Contract\n')
         self.assertEqual(self.check('scripts/ci/check-import-order.py'), 0)
+    def test_import_root_and_prelude(self):
+        p = self.root / 'CordialMiners/Foundation/Basic.lean'
+        for source in ('import CordialMiners\n', 'prelude import CordialMiners.Spec.Contract\n'):
+            p.write_text(source)
+            self.assertNotEqual(self.check('scripts/ci/check-import-order.py'), 0)
+
     def test_spec_policy(self):
         p = self.root / 'CordialMiners/Spec/Contract.lean'
         p.write_text('def run := 1\n')

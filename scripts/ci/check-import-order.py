@@ -14,8 +14,12 @@ for source in sorted((root / 'CordialMiners').rglob('*.lean')):
         print(f'{source.relative_to(root)}: unknown project layer')
         failed = True
         continue
-    for match in re.finditer(r'^\s*import\s+([^\n]+)', code_only(source.read_text()), re.MULTILINE):
+    for match in re.finditer(r'\bimport[ \t]+([^\n]+)', code_only(source.read_text()), re.MULTILINE):
         for module in match.group(1).split():
+            if module == 'CordialMiners':
+                print(f'{source.relative_to(root)}: invalid root import {module}')
+                failed = True
+                continue
             if not module.startswith('CordialMiners.'):
                 continue
             layer = module.split('.')[1]
