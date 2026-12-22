@@ -7,4 +7,5 @@ require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @ "v4.19.0"
 
 @[default_target]
-lean_lib CordialMiners
+lean_lib CordialMiners where
+  globs := #[.andSubmodules `CordialMiners]
