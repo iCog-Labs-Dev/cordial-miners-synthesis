@@ -1,0 +1,75 @@
+# Planned obligations are not claims of proof.
+schema_version = 1
+
+[[obligation]]
+id = "FOUND-01"
+status = "planned"
+
+[[obligation]]
+id = "FOUND-02"
+status = "planned"
+
+[[obligation]]
+id = "FOUND-03"
+status = "planned"
+
+[[obligation]]
+id = "FOUND-04"
+status = "planned"
+
+[[obligation]]
+id = "FOUND-05"
+status = "planned"
+
+[[obligation]]
+id = "FOUND-06"
+status = "planned"
+
+[[obligation]]
+id = "FOUND-07"
+status = "planned"
+
+[[obligation]]
+id = "FOUND-08"
+status = "planned"
+
+[[obligation]]
+id = "FOUND-09"
+status = "planned"
+
+[[obligation]]
+id = "FOUND-10"
+status = "planned"
+
+[[obligation]]
+id = "SPEC-01"
+status = "planned"
+
+[[obligation]]
+id = "SPEC-02"
+status = "planned"
+
+[[obligation]]
+id = "SPEC-03"
+status = "planned"
+
+[[obligation]]
+id = "SPEC-04"
+status = "planned"
+
+[[obligation]]
+id = "SPEC-05"
+status = "planned"
+
+[[obligation]]
+id = "SPEC-06"
+status = "planned"
+
+[[obligation]]
+id = "SPEC-07"
+status = "planned"
+
+[[obligation]]
+id = "SPEC-08"
+status = "planned"
+

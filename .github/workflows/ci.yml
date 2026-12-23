@@ -1,0 +1,14 @@
+name: Lean CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - run: scripts/ci/check-ascii.sh
+      - run: scripts/ci/check-no-forbidden-placeholders.sh
+      - run: python3 scripts/ci/check-import-order.py
+      - run: python3 scripts/ci/check-policy.py
+      - run: python3 scripts/audit/check-provenance.py
+      - run: python3 -m unittest discover -s scripts/ci -p "test_*.py"

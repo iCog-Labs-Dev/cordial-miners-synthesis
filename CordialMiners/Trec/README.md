@@ -1,0 +1,3 @@
+# Trec
+
+Coarse rewrite theory.

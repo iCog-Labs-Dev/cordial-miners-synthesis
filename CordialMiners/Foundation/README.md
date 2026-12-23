@@ -1,0 +1,3 @@
+# Foundation
+
+Generic mathematical foundations.
