@@ -1,2 +1,3 @@
 import CordialMiners.Foundation.Basic
+import CordialMiners.Foundation.WeightOverlap
 import CordialMiners.Spec.Contract

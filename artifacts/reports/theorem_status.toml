@@ -15,11 +15,24 @@ status = "planned"
 
 [[obligation]]
 id = "FOUND-04"
-status = "planned"
+status = "proved"
+lean_target = "CordialMiners.Foundation.WeightOverlap"
+path = "CordialMiners/Foundation/WeightOverlap.lean"
+declarations = ["weight_inter_add_union", "weight_inter_eq"]
+summary = "Weighted inclusion-exclusion: wt(A inter B) + wt(A union B) = wt(A) + wt(B)."
+# Appendix E.4 lists FOUND-03; this proof only needs Mathlib Finset.sum_union_inter.
+depends_on = []
+tests = ["CordialMiners/Tests/WeightOverlapSmoke.lean"]
 
 [[obligation]]
 id = "FOUND-05"
-status = "planned"
+status = "proved"
+lean_target = "CordialMiners.Foundation.WeightOverlap"
+path = "CordialMiners/Foundation/WeightOverlap.lean"
+declarations = ["weight_overlap", "overlap_not_subset"]
+summary = "Weighted overlap: wt(A), wt(B) > (num/den) W with A, B inside C implies wt(A inter B) * den + W * den > 2 * num * W."
+depends_on = ["FOUND-04"]
+tests = ["CordialMiners/Tests/WeightOverlapSmoke.lean"]
 
 [[obligation]]
 id = "FOUND-06"
